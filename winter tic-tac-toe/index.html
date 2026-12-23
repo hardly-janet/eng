@@ -56,7 +56,6 @@
 
     button { background-color: #292859; color: #FFFFFF; border: none; padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: opacity 0.15s; }
     button:hover { opacity: 0.9; }
-    button.secondary { background-color: #E8EBF5; color: #292859; }
 
     .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
@@ -67,52 +66,44 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 8px;
       position: relative;
       cursor: pointer;
-      min-height: 210px;
-      transition: border-color 0.2s, transform 0.1s;
+      transition: border-color 0.2s;
     }
     .cell:hover { border-color: #31DFFF; }
 
+    /* Square photo slot */
     .photo-slot {
       width: 100%;
-      height: 125px;
+      aspect-ratio: 1 / 1;
       border-radius: 10px;
       background-color: #D5F8FF;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
-      margin-bottom: 10px;
     }
 
-    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .photo-slot.has-image img { display: block; }
-    .photo-slot.has-image .placeholder-content { display: none; }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .placeholder-content { text-align: center; padding: 8px; }
     .emoji-icon { font-size: 32px; display: block; margin-bottom: 4px; }
     .upload-hint { font-size: 11px; font-weight: 600; color: #292859; opacity: 0.65; }
 
-    .upload-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background-color: rgba(41, 40, 89, 0.8);
-      color: #FFFFFF;
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      z-index: 5;
-      display: none;
-      cursor: pointer;
+    .phrase {
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      color: #292859;
+      line-height: 1.3;
     }
-    .edit-mode .upload-btn { display: block; }
-
-    .phrase { font-size: 15px; font-weight: 700; text-align: center; color: #292859; line-height: 1.3; }
 
     .mark-overlay {
       position: absolute;
@@ -129,11 +120,8 @@
     .cell.marked-x .mark-overlay { display: flex; background-color: rgba(213, 248, 255, 0.85); color: #292859; border: 3px solid #31DFFF; }
     .cell.marked-o .mark-overlay { display: flex; background-color: rgba(232, 235, 245, 0.88); color: #784DFF; border: 3px solid #784DFF; }
 
-    input[type="file"] { display: none; }
-
     @media (max-width: 680px) {
       .board { grid-template-columns: 1fr; }
-      .cell { min-height: 170px; }
     }
   </style>
 </head>
@@ -161,7 +149,6 @@
   <div class="controls">
     <div class="turn-indicator" id="turnText">Current Turn: Player X</div>
     <div class="btn-group">
-      <button class="secondary" onclick="toggleEditMode()" id="editBtn">📷 Add Real Photos</button>
       <button onclick="resetBoard()">Reset Game</button>
     </div>
   </div>
@@ -170,14 +157,8 @@
     <!-- Square 1 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 0)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 0)">
-        <img src="tic-tac-toe1.png" alt="Celebrate New Year with family" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🎄</span>
-          <span class="upload-hint">Photo slot 1</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe1.png" alt="Celebrate New Year with family">
       </div>
       <div class="phrase">Celebrate New Year with family</div>
     </div>
@@ -185,14 +166,8 @@
     <!-- Square 2 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 1)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 1)">
-        <img src="tic-tac-toe2.png" alt="Meet friends and exchange gifts" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🎁</span>
-          <span class="upload-hint">Photo slot 2</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe2.png" alt="Meet friends and exchange gifts">
       </div>
       <div class="phrase">Meet friends and exchange gifts</div>
     </div>
@@ -200,14 +175,8 @@
     <!-- Square 3 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 2)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 2)">
-        <img src="tic-tac-toe3.png" alt="Go on a winter trip" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">✈️</span>
-          <span class="upload-hint">Photo slot 3</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe3.png" alt="Go on a winter trip">
       </div>
       <div class="phrase">Go on a winter trip</div>
     </div>
@@ -215,14 +184,8 @@
     <!-- Square 4 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 3)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 3)">
-        <img src="tic-tac-toe4.png" alt="Eat leftover holiday salads" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🥗</span>
-          <span class="upload-hint">Photo slot 4</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe4.png" alt="Eat leftover holiday salads">
       </div>
       <div class="phrase">Eat leftover holiday salads</div>
     </div>
@@ -230,14 +193,8 @@
     <!-- Square 5 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 4)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 4)">
-        <img src="tic-tac-toe5.png" alt="Stay home all day on January 1st" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🛋️</span>
-          <span class="upload-hint">Photo slot 5</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe5.png" alt="Stay home all day on January 1st">
       </div>
       <div class="phrase">Stay home all day on January 1st</div>
     </div>
@@ -245,14 +202,8 @@
     <!-- Square 6 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 5)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 5)">
-        <img src="tic-tac-toe6.png" alt="Go ice skating" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">⛸️</span>
-          <span class="upload-hint">Photo slot 6</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe6.png" alt="Go ice skating">
       </div>
       <div class="phrase">Go ice skating</div>
     </div>
@@ -260,14 +211,8 @@
     <!-- Square 7 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 6)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 6)">
-        <img src="tic-tac-toe7.png" alt="Watch classic holiday movies" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🎬</span>
-          <span class="upload-hint">Photo slot 7</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe7.png" alt="Watch classic holiday movies">
       </div>
       <div class="phrase">Watch classic holiday movies</div>
     </div>
@@ -275,14 +220,8 @@
     <!-- Square 8 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 7)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 7)">
-        <img src="tic-tac-toe8.png" alt="Visit a crowded city square" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🎡</span>
-          <span class="upload-hint">Photo slot 8</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe8.png" alt="Visit a crowded city square">
       </div>
       <div class="phrase">Visit a crowded city square</div>
     </div>
@@ -290,14 +229,8 @@
     <!-- Square 9 -->
     <div class="cell" onclick="handleCellClick(this)">
       <div class="mark-overlay"></div>
-      <div class="photo-slot has-image">
-        <span class="upload-btn" onclick="triggerUpload(event, 8)">Upload Photo</span>
-        <input type="file" accept="image/*" onchange="loadPhoto(event, 8)">
-        <img src="tic-tac-toe9.png" alt="Watch or set off fireworks" onerror="this.parentElement.classList.remove('has-image')">
-        <div class="placeholder-content">
-          <span class="emoji-icon">🎆</span>
-          <span class="upload-hint">Photo slot 9</span>
-        </div>
+      <div class="photo-slot">
+        <img src="tic-tac-toe9.png" alt="Watch or set off fireworks">
       </div>
       <div class="phrase">Watch or set off fireworks</div>
     </div>
@@ -306,11 +239,8 @@
 
 <script>
   let currentPlayer = 'X';
-  let editMode = false;
 
   function handleCellClick(cell) {
-    if (editMode) return;
-
     if (cell.classList.contains('marked-x') || cell.classList.contains('marked-o')) {
       cell.classList.remove('marked-x', 'marked-o');
       cell.querySelector('.mark-overlay').textContent = '';
@@ -338,34 +268,6 @@
     });
     currentPlayer = 'X';
     document.getElementById('turnText').textContent = 'Current Turn: Player X';
-  }
-
-  function toggleEditMode() {
-    editMode = !editMode;
-    const container = document.getElementById('gameContainer');
-    const btn = document.getElementById('editBtn');
-    container.classList.toggle('edit-mode', editMode);
-    btn.textContent = editMode ? '✅ Done Adding Photos' : '📷 Add Real Photos';
-  }
-
-  function triggerUpload(event, index) {
-    event.stopPropagation();
-    const inputs = document.querySelectorAll('input[type="file"]');
-    inputs[index].click();
-  }
-
-  function loadPhoto(event, index) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const slot = document.querySelectorAll('.photo-slot')[index];
-      const img = slot.querySelector('img');
-      img.src = e.target.result;
-      slot.classList.add('has-image');
-    };
-    reader.readAsDataURL(file);
   }
 </script>
 
